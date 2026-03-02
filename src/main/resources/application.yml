@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: mobileid-backend
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/mobileid
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/mobileid
+          jwk-set-uri: http://localhost:8180/realms/mobileid/protocol/openid-connect/certs
+
+# Legacy JWT properties (no longer used with Keycloak OAuth2, but kept for backward compatibility)
+jwt:
+  secret: "legacy-secret-key-no-longer-used-keycloak-is-handling-auth"
+  expiration: 86400000
+
+# Keycloak Admin Configuration
+app:
+  keycloak:
+    base-url: "http://localhost:8180"
+    realm: "mobileid"
+    admin-username: "admin"
+    admin-password: "admin"
+    client-id: "mobileid-client"
+    client-secret: "keycloak-secret-key"
+  security:
+    cors:
+      allowed-origins:
+        - "http://localhost:4200"
+  mail:
+    host: localhost
+    port: 1025
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+springdoc:
+  api-docs:
+    path: /api/docs
+  swagger-ui:
+    path: /api/swagger
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+# Gmail IMAP listener disabled by default
+gmail:
+  enabled: false
+  email: ""
+  password: ""

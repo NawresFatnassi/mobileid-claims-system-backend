@@ -1,0 +1,16 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/mobileid
+
+app:
+  security:
+    cors:
+      allowed-origins:
+        - "http://localhost:4200"
+    jwt:
+      secret: "change_this_secret_key_32_chars_min"
+      expiration-ms: 3600000
+
+server:
+  port: 8080
